@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Khata</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, sans-serif; background: #f3f6f1; color: #1d2d26; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #174c3b; color: white; padding: 22px max(20px, calc((100% - 1000px) / 2)); }
+    header h1 { margin: 0; font-size: 1.6rem; }
+    header p { margin: 6px 0 0; color: #d4e9dd; }
+    main { max-width: 1000px; margin: 28px auto; padding: 0 18px 40px; }
+    .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    section { background: white; border: 1px solid #dbe5dc; border-radius: 12px; padding: 20px; box-shadow: 0 4px 14px #183d2a0b; }
+    h2 { margin: 0 0 16px; font-size: 1.15rem; }
+    label { display: block; font-size: .9rem; font-weight: 600; margin: 12px 0 5px; }
+    input, select, button { width: 100%; min-height: 42px; border-radius: 7px; font: inherit; }
+    input, select { border: 1px solid #cbd7ce; padding: 9px 11px; background: #fff; }
+    button { margin-top: 16px; border: 0; background: #176747; color: white; font-weight: 700; cursor: pointer; }
+    button:hover { background: #10563a; }
+    #notice { margin: 0 0 18px; padding: 12px 14px; border-radius: 8px; background: #e8f2eb; color: #245d40; }
+    #notice:empty { display: none; }
+    .list { margin-top: 20px; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; text-align: left; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid #e6ece7; white-space: nowrap; }
+    th { color: #53675c; font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; }
+    .empty { color: #6d7a72; padding: 8px 0 0; }
+    @media (max-width: 560px) { main { margin-top: 18px; } section { padding: 16px; } }
+  </style>
+</head>
+<body>
+  <header><h1>Mini Khata</h1><p>A clear record of customer balances</p></header>
+  <main>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <div class="forms">
+      <section aria-labelledby="customer-heading">
+        <h2 id="customer-heading">Add customer</h2>
+        <form id="customer-form">
+          <label for="customer-name">Name</label><input id="customer-name" name="name" type="text" required>
+          <label for="customer-phone">Phone number</label><input id="customer-phone" name="phone" type="text" required>
+          <label for="customer-limit">Udhaar limit (Rs)</label><input id="customer-limit" name="limit" type="number" min="1" step="1" required>
+          <button type="submit">Add customer</button>
+        </form>
+      </section>
+      <section aria-labelledby="transaction-heading">
+        <h2 id="transaction-heading">Record udhaar or payment</h2>
+        <form id="transaction-form">
+          <label for="transaction-customer">Customer</label><select id="transaction-customer" name="phone" required><option value="">Choose a customer</option></select>
+          <label for="transaction-type">Transaction</label><select id="transaction-type" name="type"><option value="udhaar">Udhaar</option><option value="payment">Payment received</option></select>
+          <label for="transaction-amount">Amount (Rs)</label><input id="transaction-amount" name="amount" type="number" min="1" step="1" required>
+          <label for="transaction-date">Date</label><input id="transaction-date" name="date" type="date" required>
+          <button type="submit">Save transaction</button>
+        </form>
+      </section>
+    </div>
+    <section class="list" aria-labelledby="list-heading">
+      <h2 id="list-heading">Customers and balances</h2>
+      <div class="table-wrap" id="customer-list"><p class="empty">No customers yet.</p></div>
+    </section>
+  </main>
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
